@@ -1,0 +1,469 @@
+1. Write a function that logs the current file path and directory.(0.5 Grade)
+• Output Example: {File: “/home/user/project/index.js”, Dir: “/home/user/project”}
+ ---
+
+const fs = require ("node:fs");
+const path = require ("node:path");
+
+function getPath(){
+
+console.log ({
+
+    File: "/home/user/project/index.js" ,
+Dir : "/home/user/project" 
+})
+
+}
+getPath()
+
+=============================
+2. Write a function that takes a file path and returns its file name.(0.5 Grade)
+• Input Example: /user/files/report.pdf
+• Output Example:"report.pdf
+----
+const fs = require ("node:fs");
+const path = require ("node:path");
+
+function getFileName(filePath) {
+    return path.basename(filePath);
+}
+
+const result = getFileName("/user/files/report.pdf");
+
+console.log(result);
+
+==============================
+3. Write a function that builds a path from an object (0.5 Grade)
+• Input Example:{ dir:"/folder", name:"app", ext:".js"}
+• Output Example: “/folder/app.js
+----
+const fs = require ("node:fs");
+const path = require ("node:path");
+
+
+function buildPath(file) {
+    return path.format(file);
+}
+
+const result = buildPath({
+    dir: "/folder",
+    name: "app",
+    ext: ".js"
+});
+
+console.log(result);
+
+==============================
+4. Write a function that returns the file extension from a given file path.(0.5 Grade)
+• Input Example: /docs/readme.md"
+• Output Example: “.md”
+---
+
+const fs = require ("node:fs");
+const path = require ("node:path");
+
+
+
+function getFileExtension(filePath) {
+    return path.extname(filePath);
+}
+
+const result = getFileExtension("/docs/readme.md");
+
+console.log(result);
+
+===========================
+5. Write a function that parses a given path and returns its name and ext.(0.5 Grade)
+• Input Example: /home/app/main.js
+• Output Example:{Name: “main”, Ext:“.js”}
+
+---
+const fs = require ("node:fs");
+const path = require ("node:path");
+
+
+
+function getFileExtension(filePath) {
+    const result = path.parse(filePath)
+     return {
+        Name: result.name,
+        Ext: result.ext
+    };
+}
+
+const result = getFileExtension("/home/app/main.js");
+
+console.log(result);
+
+=================================
+6. Write a function that checks whether a given path is absolute.(0.5 Grade)
+• Input Example: /home/user/file.txt
+• Output Example: true
+--------
+const fs = require ("node:fs");
+const path = require ("node:path");
+
+
+
+function getFileExtension(filePath) {
+    return path.isAbsolute(filePath)
+     
+}
+
+const result = getFileExtension("/home/user/file.txt");
+
+console.log(result);
+
+========================
+7. Write a function that joins multiple segments (0.5 Grade)
+• Input:"src","components", "App.js"
+• Output Example: src/components/App.js
+----
+const fs = require ("node:fs");
+const path = require ("node:path");
+
+
+function buildPath(dir, folder, file) {
+    return path.join(dir, folder, file);
+}
+
+const result = buildPath("src", "components", "App.js");
+
+console.log(result);
+
+===============================
+
+8. Write a function that resolves a relative path to an absolute one.(0.5 Grade)
+• Input Example: ./index.js
+• Output Example: /home/user/project/src/index.js
+--- 
+function getAbsolutePath(filePath) {
+    return path.resolve(filePath);
+}
+
+const result = getAbsolutePath("./index.js");
+
+console.log(result);
+
+=======================================
+9. Write a function that joins two paths.(0.5 Grade)
+• Input Example: /folder1, folder2/file.txt
+• Output Example: /folder1/folder2/file.txt
+----
+const fs = require ("node:fs");
+const path = require ("node:path");
+
+
+
+function joinPaths(path1, path2) {
+    return path.join(path1, path2);
+}
+
+const result = joinPaths("/folder1", "folder2/file.txt");
+
+console.log(result);
+
+===================================
+10. Write a function that deletes a file asynchronously.(0.5 Grade)
+• Input Example: /path/to/file.txt
+• Output Example: The file.txt is deleted.
+
+----
+function deleteFile(file) {
+    
+    fs.unlink(file,err => {
+        if(err){
+            console.log (err.message)
+        }else {
+
+            console.log("The file.txt is deleted")
+        }
+
+
+    } )
+}
+deleteFile("./src.txt/file.txt")
+
+===========================================
+11. Write a function that creates a folder synchronously.(0.5 Grade)
+• Output Example: “Success”
+----
+const fs = require ("node:fs");
+
+
+function createFolder(){
+
+try {
+     fs.mkdirSync("./newFolder");
+     console.log("Success");
+} catch (error) {
+    console.log(error.message);
+}
+
+}
+
+createFolder()
+        
+=====================================
+12. Create an event emitter that listens for a "start" event and logs a welcome message.(0.5 Grade)
+• Output Example: Welcome event triggered!
+---
+import { EventEmitter } from 'node:events';
+
+const myEmitter = new EventEmitter();
+
+myEmitter.on("start",()=> {
+
+    console.log('Welcome event triggered');
+
+})
+        
+        myEmitter.emit("start");
+
+======================
+13. Emit a custom "login" event with a username parameter.(0.5 Grade)
+• Input Example: "Ahmed"
+• Output Example:“User logged in: Ahmed”
+-----
+import { EventEmitter } from 'node:events';
+
+const myEmitter = new EventEmitter();
+
+myEmitter.on("login",(name)=> {
+
+  return  console.log('User logged in:',name);
+
+})
+        
+        myEmitter.emit("login","Ahmed");
+
+
+=========================================
+14. Read a file synchronously and log its contents.(0.5 Grade)
+• Input Example: "./notes.txt"
+• Output Example: the file content => “This is a note.”
+
+---
+const fs = require("node:fs");
+ 
+const content = fs.readFileSync("./notes.txt", "utf-8");
+ 
+console.log(content);
+=============================
+15. Write asynchronously to a file. (0.5 Grade)
+•	Input: path: "./async.txt", content: "Async save"
+---
+const fs = require("node:fs");
+ 
+fs.writeFile("./async.txt", "Async save", (err) => {
+    if (err) {
+        console.log(err.message);
+        return;
+    }
+    console.log("File saved");
+});
+=============================
+16. Check if a directory exists. (0.5 Grade)
+•	Input Example: "./notes.txt"
+•	Output Example: true
+---
+const fs = require("node:fs");
+ 
+const result = fs.existsSync("./notes.txt");
+ 
+console.log(result);
+=============================
+17. Write a function that returns the OS platform and CPU architecture. (0.5 Grade)
+•	Output Example: {Platform: "win32", Arch: "x64"}
+---
+const os = require("node:os");
+ 
+function getSystemInfo() {
+    return {
+        Platform: os.platform(),
+        Arch: os.arch()
+    };
+}
+ 
+const result = getSystemInfo();
+ 
+console.log(result);
+=============================
+18. Use a readable stream to read a file in chunks and log each chunk. (0.5 Grade)
+•	Input Example: "./big.txt"
+•	Output Example: log each chunk
+---
+const fs = require("node:fs");
+ 
+const readStream = fs.createReadStream("./big.txt", "utf-8");
+ 
+readStream.on("data", (chunk) => {
+    console.log(chunk);
+});
+=============================
+19. Use readable and writable streams to copy content from one file to another. (0.5 Grade)
+•	Input Example: "./source.txt", "./dest.txt"
+•	Output Example: File copied using streams
+---
+const fs = require("node:fs");
+ 
+const readStream = fs.createReadStream("./source.txt");
+const writeStream = fs.createWriteStream("./dest.txt");
+ 
+readStream.pipe(writeStream);
+ 
+writeStream.on("finish", () => {
+    console.log("File copied using streams");
+});
+=============================
+20. Create a pipeline that reads a file, compresses it, and writes it to another file. (0.5 Grade)
+•	Input Example: "./data.txt", "./data.txt.gz"
+---
+const fs = require("node:fs");
+const zlib = require("node:zlib");
+const { pipeline } = require("node:stream");
+ 
+pipeline(
+    fs.createReadStream("./data.txt"),
+    zlib.createGzip(),
+    fs.createWriteStream("./data.txt.gz"),
+    (err) => {
+        if (err) {
+            console.log(err.message);
+            return;
+        }
+        console.log("File compressed");
+    }
+);
+Part 2: Simple CRUD Operations Using HTTP
+1) Create an API that adds a new user to your users stored in a JSON file (1 Grade)
+•	URL: POST /user
+2) Create an API that updates an existing user's name, age, or email by their ID. (1 Grade)
+•	URL: PATCH /user/id
+3) Create an API that deletes a User by ID. (1 Grade)
+•	URL: DELETE /user/id
+4) Create an API that gets all users from the JSON file. (1 Grade)
+•	URL: GET /user
+5) Create an API that gets User by ID. (1 Grade)
+•	URL: GET /user/:id
+---
+users.json
+[]
+server.js
+const http = require("node:http");
+const fs = require("node:fs");
+ 
+const filePath = "./users.json";
+ 
+function readUsers() {
+  return JSON.parse(fs.readFileSync(filePath, "utf-8"));
+}
+ 
+function writeUsers(users) {
+  fs.writeFileSync(filePath, JSON.stringify(users));
+}
+ 
+const server = http.createServer((req, res) => {
+  const { method, url } = req;
+  const id = Number(url.split("/")[2]);
+  res.setHeader("Content-Type", "application/json");
+ 
+  // add user
+  if (method === "POST" && url === "/user") {
+    let body = "";
+    req.on("data", (chunk) => (body += chunk));
+    req.on("end", () => {
+      const newUser = JSON.parse(body);
+      const users = readUsers();
+ 
+      const exists = users.find((u) => u.email === newUser.email);
+      if (exists) {
+        res.statusCode = 409;
+        return res.end(JSON.stringify({ message: "Email already exists." }));
+      }
+ 
+      const newId = users.length ? users[users.length - 1].id + 1 : 1;
+      users.push({ id: newId, ...newUser });
+      writeUsers(users);
+      res.statusCode = 201;
+      res.end(JSON.stringify({ message: "User added successfully." }));
+    });
+  }
+ 
+  // update user
+  else if (method === "PATCH" && url.startsWith("/user/")) {
+    let body = "";
+    req.on("data", (chunk) => (body += chunk));
+    req.on("end", () => {
+      const data = JSON.parse(body);
+      const users = readUsers();
+      const user = users.find((u) => u.id === id);
+ 
+      if (!user) {
+        res.statusCode = 404;
+        return res.end(JSON.stringify({ message: "User ID not found." }));
+      }
+ 
+      if (data.name) user.name = data.name;
+      if (data.age) user.age = data.age;
+      if (data.email) user.email = data.email;
+ 
+      writeUsers(users);
+      const fields = Object.keys(data).join(", ");
+      res.end(JSON.stringify({ message: `User ${fields} updated successfully.` }));
+    });
+  }
+ 
+  // delete user
+  else if (method === "DELETE" && url.startsWith("/user/")) {
+    const users = readUsers();
+    const index = users.findIndex((u) => u.id === id);
+ 
+    if (index === -1) {
+      res.statusCode = 404;
+      return res.end(JSON.stringify({ message: "User ID not found." }));
+    }
+ 
+    users.splice(index, 1);
+    writeUsers(users);
+    res.end(JSON.stringify({ message: "User deleted successfully." }));
+  }
+ 
+  // get all users
+  else if (method === "GET" && url === "/user") {
+    res.end(JSON.stringify(readUsers()));
+  }
+ 
+  // get user by id
+  else if (method === "GET" && url.startsWith("/user/")) {
+    const user = readUsers().find((u) => u.id === id);
+ 
+    if (!user) {
+      res.statusCode = 404;
+      return res.end(JSON.stringify({ message: "User not found." }));
+    }
+ 
+    res.end(JSON.stringify(user));
+  }
+ 
+  else {
+    res.statusCode = 404;
+    res.end(JSON.stringify({ message: "Not found" }));
+  }
+});
+ 
+server.listen(3000, () => {
+  console.log("Server is running on port 3000");
+});
+
+
+
+
+
+
+
+
+
+
+
+
